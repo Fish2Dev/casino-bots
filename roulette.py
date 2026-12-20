@@ -8,6 +8,8 @@ rounds = 0
 # Lists of numbers needed for bets
 red_nums = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]
 street_start_nums = [1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34]
+double_street_start_nums = [1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31]
+
 
 bet_ids = {
     1: "Red or Black",
@@ -103,11 +105,18 @@ def roulette_round(p_money):
         player_bet_val.append(bet_choice)
         player_bet_val.append(str(int(bet_choice) + 1))
         player_bet_val.append(str(int(bet_choice) + 2))
-        print(player_bet_val)
     elif player_chosen_bet == 9:
         bet_choice = ""
     elif player_chosen_bet == 10:
         bet_choice = ""
+        while bet_choice not in ({str(i) for i in range(1, 32, 3)}):
+            bet_choice = input("Choose A Double Street! Type the first number of the double street you want! ")
+        player_bet_val.append(bet_choice)
+        player_bet_val.append(str(int(bet_choice) + 1))
+        player_bet_val.append(str(int(bet_choice) + 2))
+        player_bet_val.append(str(int(bet_choice) + 3))
+        player_bet_val.append(str(int(bet_choice) + 4))
+        player_bet_val.append(str(int(bet_choice) + 5))
     elif player_chosen_bet == 11:
         bet_choice = ""
 
