@@ -111,18 +111,6 @@ def roulette_round(p_money):
     elif player_chosen_bet == 11:
         bet_choice = ""
 
-    if r.randint(1,2) == 1:
-        print(f"Gambit: {bet_ids[player_chosen_bet]}...You sure about that pal?")
-    elif r.randint(1,3) == 1:
-        print(f"Gambit: Well you're something new...Never seen a {bet_ids[player_chosen_bet]} guy dare to challenge me...This'll be fun :)")
-    elif r.randint(1,4) == 1:
-        print(f"Gambit: Wow...Just wait until Ace & House see this...{bet_ids[player_chosen_bet]} huh?")
-    elif r.randint(1,5) == 1:
-        print(f"Gambit: In my 20 months of training...I have never seen a bet like this...You'll be fun Mr.{bet_ids[player_chosen_bet]} :)")
-    elif r.randint(1,10) == 1:
-        print(f"Gambit: Hey! Get me a drink, the cold one yes...I have a feeling this match will be unforgetable...Let's see what you can do Mr.{bet_ids[player_chosen_bet]}.")
-    else:
-        print(f"Gambit: {bet_ids[player_chosen_bet]}...Interesting choice, though no match for me.")
 
     chosen_bet_val = 0
     while True:
@@ -134,6 +122,23 @@ def roulette_round(p_money):
         if chosen_bet_val <= p_money:
             break
         print("You don't got that much money amigo!")
+
+    if r.randint(1,2) == 1:
+        print(f"Gambit: {bet_ids[player_chosen_bet]}...You sure about that pal?")
+    elif r.randint(1,3) == 1:
+        print(f"Gambit: Well you're something new...Never seen a {bet_ids[player_chosen_bet]} guy dare to challenge me...This'll be fun :)")
+    elif r.randint(1,4) == 1:
+        print(f"Gambit: Wow...Just wait until Ace & House see this...{bet_ids[player_chosen_bet]} huh?")
+    elif r.randint(1,5) == 1:
+        print(f"Gambit: In my 20 months of training...I have never seen a bet like this...You'll be fun Mr. {bet_ids[player_chosen_bet]} :)")
+    elif r.randint(1,10) == 1:
+        print(f"Gambit: Hey! Get me a drink, the cold one yes...I have a feeling this match will be unforgettable...Let's see what you can do Mr. {bet_ids[player_chosen_bet]}.")
+    elif r.randint(1,20) == 1:
+        print(f"Gambit: Charming aren't you Mr. {bet_ids[player_chosen_bet]}?")
+    elif r.randint(1,100) == 1:
+        print(f"Gambit: Hundreds have lost fortunes playing me, what makes you think you're different Mr. {bet_ids[player_chosen_bet]}?")
+    else:
+        print(f"Gambit: {bet_ids[player_chosen_bet]}...Interesting choice, though no match for me.")
     
     
     
