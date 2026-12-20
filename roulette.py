@@ -7,6 +7,7 @@ inital_rounds = 10
 rounds = 0
 # Lists of numbers needed for bets
 red_nums = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]
+street_start_nums = [1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34]
 
 bet_ids = {
     1: "Red or Black",
@@ -28,14 +29,14 @@ def roulette_main(p_money):
     print("Dealer: You'll be going up against Gambit, a master bot at this game!")
     print("Dealer: Here's how it works...You and Gambit each get 25 spins! Whoever makes the most money after 25 spins wins a jackpot!")
     print("Dealer: I'd reccomend pulling up a betting grid online to reference when making bets!")
-    input("Dealer: Are you guys ready to roulette?! (enter to continue)")
+    input("Dealer: Are you guys ready to roulette?! (enter to continue) ")
     rounds += 1
     while rounds <= 25:
         roulette_round(p_money)
 
 def roulette_round(p_money):
     global rounds
-    input("Dealer: Let's get to betting!!! (enter to continue)")
+    input("Dealer: Let's get to betting!!! (enter to continue) ")
     print(f"Spin {rounds}")
     print()
     print("Pick your bet:")
@@ -93,7 +94,13 @@ def roulette_round(p_money):
     elif player_chosen_bet == 7:
         bet_choice = ""
     elif player_chosen_bet == 8:
-        bet_choice == ""
+        bet_choice = ""
+        while bet_choice not in ({str(i) for i in range(1, 37, 3)}):
+            bet_choice = input("Choose A Street! Type the first number of the street you want! ")
+        player_bet_val.append(bet_choice)
+        player_bet_val.append(str(int(bet_choice) + 1))
+        player_bet_val.append(str(int(bet_choice) + 2))
+        print(player_bet_val)
     elif player_chosen_bet == 9:
         bet_choice = ""
     elif player_chosen_bet == 10:
