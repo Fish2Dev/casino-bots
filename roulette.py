@@ -60,7 +60,10 @@ def roulette_round(p_money):
     player_chosen_bet = 12
     player_bet_val = []
     while player_chosen_bet >= 12:
-        player_chosen_bet = int(input("Pick the number corresponding to the bet you wanna pick! "))
+        try:
+            player_chosen_bet = int(input("Pick the number corresponding to the bet you wanna pick! "))
+        except (ValueError, TypeError):
+            continue
     if player_chosen_bet == 1:
         bet_choice = ""
         while bet_choice not in ("r", "b"):
@@ -123,7 +126,10 @@ def roulette_round(p_money):
 
     chosen_bet_val = 0
     while True:
-        chosen_bet_val = int(input("How much you wanna bet? "))
+        try:
+            chosen_bet_val = int(input("How much you wanna bet? "))
+        except (ValueError, TypeError):
+            continue
 
         if chosen_bet_val <= p_money:
             break
