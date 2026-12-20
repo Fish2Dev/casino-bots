@@ -60,33 +60,46 @@ def roulette_round(p_money):
     while player_chosen_bet >= 12:
         player_chosen_bet = int(input("Pick the number corresponding to the bet you wanna pick! "))
     if player_chosen_bet == 1:
-        rb_bet = ""
-        while rb_bet not in ("r", "b"):
-            rb_bet = input("Red or Black? R for red and B for black! ").lower()
-        player_bet_val.append(rb_bet)
+        bet_choice = ""
+        while bet_choice not in ("r", "b"):
+            bet_choice = input("Red or Black? R for red and B for black! ").lower()
+        player_bet_val.append(bet_choice)
     elif player_chosen_bet == 2:
-        oe_bet = ""
-        while oe_bet not in ("o", "e"):
-            oe_bet = input("Odd or Even? O for odd and E for even! ").lower()
-        player_bet_val.append(oe_bet)
+        bet_choice = ""
+        while bet_choice not in ("o", "e"):
+            bet_choice = input("Odd or Even? O for odd and E for even! ").lower()
+        player_bet_val.append(bet_choice)
     elif player_chosen_bet == 3:
-        hl_bet = ""
-        while hl_bet not in ("h", "l"):
-            hl_bet = input("High or Low? H for high and L for low! ").lower()
-        player_bet_val.append(hl_bet)
+        bet_choice = ""
+        while bet_choice not in ("h", "l"):
+            bet_choice = input("High or Low? H for high and L for low! ").lower()
+        player_bet_val.append(bet_choice)
     elif player_chosen_bet == 4:
-        dozens_bet = ""
-        while dozens_bet not in ("1", "2", "3"):
-            dozens_bet = input("Pick a Dozen! Dozen 1 (1-12), Dozen 2 (13-24), or Dozen 3 (25-36). Type the corresponsing dozen number! ")
-        player_bet_val.append("d" + dozens_bet)
+        bet_choice = ""
+        while bet_choice not in ("1", "2", "3"):
+            bet_choice = input("Pick a Dozen! Dozen 1 (1-12), Dozen 2 (13-24), or Dozen 3 (25-36). Type the corresponsing dozen number! ")
+        player_bet_val.append("d" + bet_choice)
     elif player_chosen_bet == 5:
-        columns_bet = ""
-        while columns_bet not in ("1", "2", "3"):
-            columns_bet = input("Pick a Column! Column 1, Column 2, or Column 3. Type the corresponsing column number! ")
-        player_bet_val.append("c" + columns_bet)
+        bet_choice = ""
+        while bet_choice not in ("1", "2", "3"):
+            bet_choice = input("Pick a Column! Column 1, Column 2, or Column 3. Type the corresponsing column number! ")
+        player_bet_val.append("c" + bet_choice)
+    elif player_chosen_bet == 6:
+        bet_choice = ""
+        while bet_choice not in ({str(i) for i in range(37)}):
+            bet_choice = input("Daring Bet! Go ahead, pick a number (0-36), any number! ")
+        player_bet_val.append(bet_choice)
 
     if r.randint(1,2) == 1:
         print(f"Gambit: {bet_ids[player_chosen_bet]}...You sure about that pal?")
+    elif r.randint(1,3) == 1:
+        print(f"Gambit: Well you're something new...Never seen a {bet_ids[player_chosen_bet]} guy dare to challenge me...This'll be fun :)")
+    elif r.randint(1,4) == 1:
+        print(f"Gambit: Wow...Just wait until Ace & House see this...{bet_ids[player_chosen_bet]} huh?")
+    elif r.randint(1,5) == 1:
+        print(f"Gambit: In my 20 months of training...I have never seen a bet like this...You'll be fun Mr.{bet_ids[player_chosen_bet]} :)")
+    elif r.randint(1,10) == 1:
+        print(f"Gambit: Hey! Get me a drink, the cold one yes...I have a feeling this match will be unforgetable...Let's see what you can do Mr.{bet_ids[player_chosen_bet]}.")
     else:
         print(f"Gambit: {bet_ids[player_chosen_bet]}...Interesting choice, though no match for me.")
 
