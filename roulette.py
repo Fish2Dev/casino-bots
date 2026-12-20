@@ -7,6 +7,7 @@ inital_rounds = 10
 rounds = 0
 # Lists of numbers needed for bets
 red_nums = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]
+
 bet_ids = {
     1: "Red or Black",
     2: "Odd or Even",
@@ -89,6 +90,16 @@ def roulette_round(p_money):
         while bet_choice not in ({str(i) for i in range(37)}):
             bet_choice = input("Daring Bet! Go ahead, pick a number (0-36), any number! ")
         player_bet_val.append(bet_choice)
+    elif player_chosen_bet == 7:
+        bet_choice = ""
+    elif player_chosen_bet == 8:
+        bet_choice == ""
+    elif player_chosen_bet == 9:
+        bet_choice = ""
+    elif player_chosen_bet == 10:
+        bet_choice = ""
+    elif player_chosen_bet == 11:
+        bet_choice = ""
 
     if r.randint(1,2) == 1:
         print(f"Gambit: {bet_ids[player_chosen_bet]}...You sure about that pal?")
