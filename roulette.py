@@ -144,29 +144,41 @@ def roulette_round(p_money):
         bet_choice = ""
         while bet_choice not in ({str(i) for i in range(37)}):
             bet_choice = input("Daring Bet! Go ahead, pick a number (0-36), any number! ")
-        player_bet_val.append(bet_choice)
+        player_bet_val.append(int(bet_choice))
     elif player_chosen_bet == 7:
-        bet_choice = ""
+        while True:
+            bet_choice = ""
+            while bet_choice not in ({str(i) for i in range(1, 36)}):
+                bet_choice = input("Choose A Split! Type the first/lower number of the split you want! ")
+            player_bet_val.append(int(bet_choice))
+            bet_choice = ""
+            while bet_choice not in ({str(i) for i in range(2, 37)}):
+                bet_choice = input("Choose A Split! Type the second/higher number of the split you want! ")
+            player_bet_val.append(int(bet_choice))
+            if player_bet_val not in all_splits:
+                player_bet_val.clear()
+                print("That ain't a split amigo!")
+            else:
+                break
     elif player_chosen_bet == 8:
         bet_choice = ""
         while bet_choice not in ({str(i) for i in range(1, 37, 3)}):
             bet_choice = input("Choose A Street! Type the first number of the street you want! ")
-        player_bet_val.append(bet_choice)
-        player_bet_val.append(str(int(bet_choice) + 1))
-        player_bet_val.append(str(int(bet_choice) + 2))
+        player_bet_val.append(int(bet_choice))
+        player_bet_val.append(int(bet_choice) + 1)
+        player_bet_val.append(int(bet_choice) + 2)
     elif player_chosen_bet == 9:
         bet_choice = ""
     elif player_chosen_bet == 10:
         bet_choice = ""
         while bet_choice not in ({str(i) for i in range(1, 32, 3)}):
             bet_choice = input("Choose A Double Street! Type the first number of the double street you want! ")
-        player_bet_val.append(bet_choice)
-        player_bet_val.append(str(int(bet_choice) + 1))
-        player_bet_val.append(str(int(bet_choice) + 2))
-        player_bet_val.append(str(int(bet_choice) + 3))
-        player_bet_val.append(str(int(bet_choice) + 4))
-        player_bet_val.append(str(int(bet_choice) + 5))
-
+        player_bet_val.append(int(bet_choice))
+        player_bet_val.append(int(bet_choice) + 1)
+        player_bet_val.append(int(bet_choice) + 2)
+        player_bet_val.append(int(bet_choice) + 3)
+        player_bet_val.append(int(bet_choice) + 4)
+        player_bet_val.append(int(bet_choice) + 5)
 
     chosen_bet_val = 0
     while True:
@@ -178,6 +190,7 @@ def roulette_round(p_money):
         if chosen_bet_val <= p_money:
             break
         print("You don't got that much money amigo!")
+    print(player_bet_val)
 
     if r.randint(1,2) == 1:
         print(f"Gambit: {bet_ids[player_chosen_bet]}...You sure about that pal?")
