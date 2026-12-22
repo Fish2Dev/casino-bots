@@ -4,6 +4,7 @@ player_money = 1000
 valid_games = ["roulette", "blackjack", "poker"]
 print("Welcome To The Royal Flush Casino!")
 print("As a bonus for this being your first time, here's a $1000 voucher you can use to gamble on our wild games!")
+print("But remember! Your bankroll is shared across all our games!")
 print("Just a note, our casino isn't exactly the usual casino. Instead of going up against some measly humans, you will go up against our finest casino bots!")
 print("Pick a game, win against the bot and you win a jackpot! But, it isn't that easy. It takes some good luck and skill to beat these bots.")
 print("So, go right ahead! Pick a game and go earn some money!!!")

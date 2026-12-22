@@ -4,6 +4,10 @@ m_base = 20
 m_loss = 0
 inital_rounds = 10
 
+gambit_m_base = 20
+gambit_losses = 0
+
+
 rounds = 0
 # Lists of numbers needed for bets
 red_nums = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]
@@ -45,7 +49,7 @@ vertical_splits = [
     [31, 34], [32, 35], [33, 36],
 ]
 all_splits = horizontal_splits + vertical_splits
-corners = [
+squares = [
     [1, 2, 4, 5], [2, 3, 5, 6],
     [4, 5, 7, 8], [5, 6, 8, 9],
     [7, 8, 10, 11], [8, 9, 11, 12],
@@ -85,6 +89,21 @@ def roulette_main(p_money):
     rounds += 1
     while rounds <= 25:
         roulette_round(p_money)
+
+def gambit_calc_bet(base_bet, losses, rounds):
+    bet_type = ""
+    bet_amt = 0
+    if rounds <= 10:
+        random_bet = r.randint(1, 3)
+        if random_bet == 1:
+            bet_type == "rob"
+        elif random_bet == 2:
+            bet_type == "ooe"
+        else:
+            bet_type == "hol"
+
+
+
 
 def roulette_round(p_money):
     global rounds
@@ -169,6 +188,12 @@ def roulette_round(p_money):
         player_bet_val.append(int(bet_choice) + 2)
     elif player_chosen_bet == 9:
         bet_choice = ""
+        while bet_choice not in ({str(i) for i in range(1, 33) if i % 3 != 0}):
+            bet_choice = input("Choose A Square! Type the first number/top left corner of the square you want! ")
+        player_bet_val.append(int(bet_choice))
+        player_bet_val.append(int(bet_choice) + 1)
+        player_bet_val.append(int(bet_choice) + 3)
+        player_bet_val.append(int(bet_choice) + 4)
     elif player_chosen_bet == 10:
         bet_choice = ""
         while bet_choice not in ({str(i) for i in range(1, 32, 3)}):
@@ -208,7 +233,8 @@ def roulette_round(p_money):
         print(f"Gambit: Hundreds have lost fortunes playing me, what makes you think you're different Mr. {bet_ids[player_chosen_bet]}?")
     else:
         print(f"Gambit: {bet_ids[player_chosen_bet]}...Interesting choice, though no match for me.")
-    
+    gambit_bet, gambit_b_type, gambit_bet_val = gambit_calc_bet(gambit_m_base, gambit_losses, rounds)
+    input("Alright Gambit, got a bet in mind? (enter to continue)")
     
     
 
