@@ -254,7 +254,7 @@ def roulette_round(p_money):
     else:
         print(f"Gambit: {bet_ids[player_chosen_bet]}...Interesting choice, though no match for me.")
     gambit_bet_amt, gambit_bet_val = gambit_calc_bet(rounds)
-    input("Alright Gambit, got a bet in mind? (enter to continue)")
+    input("Dealer: Alright Gambit, got a bet in mind? (enter to continue)")
     if gambit_bet_val in ("r","b"):
         print("Gambit: Let's go for Red or Black.")
         if gambit_bet_val == "r":
@@ -264,9 +264,21 @@ def roulette_round(p_money):
             print("Dealer: Red or Black, Gambit?")
             print("Gambit: Let's take the theme of Noir, Put me down for Black.")
     elif gambit_bet_val in ("o", "e"):
-        pass
+        print("Gambit: Let's go for Odd or Even.")
+        if gambit_bet_val == "o":
+            print("Dealer: Odd or Even, Gambit?")
+            print("Gambit: Go with the odds my friend. I'll take Odd.")
+        else:
+            print("Dealer: Odd or Even, Gambit?")
+            print("Gambit: Go against the odds my friend. I'll take Even.")
     elif gambit_bet_val in ("h", "l"):
-        pass
+        print("Gambit: Let's go for High or Low.")
+        if gambit_bet_val == "h":
+            print("Dealer: High or Low, Gambit?")
+            print("Gambit: You already know, High all the way.")
+        else:
+            print("Dealer: High or Low, Gambit?")
+            print("Gambit: Why not we switch it up this time...Let's go for Low.")
     input("Dealer: Time to roulette! Let's spin!!! (enter to continue)")
     
 
