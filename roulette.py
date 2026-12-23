@@ -90,17 +90,37 @@ def roulette_main(p_money):
     while rounds <= 25:
         roulette_round(p_money)
 
-def gambit_calc_bet(base_bet, losses, rounds):
+def gambit_calc_bet(rounds):
+    global gambit_losses
+    global gambit_m_base
     bet_type = ""
-    bet_amt = 0
+    bet_val = ""
     if rounds <= 10:
         random_bet = r.randint(1, 3)
         if random_bet == 1:
-            bet_type == "rob"
+            bet_type == "Red or Black"
         elif random_bet == 2:
-            bet_type == "ooe"
+            bet_type == "Odd Or Even"
         else:
-            bet_type == "hol"
+            bet_type == "High Or Low"
+        if bet_type == "Red Or Black":
+            if r.randint(1, 2) == 1:
+                bet_val == "r"
+            else:
+                bet_val == "b"
+        elif bet_type == "Odd Or Even":
+            if r.randint(1, 2) == 1:
+                bet_val == "o"
+            else:
+                bet_val == "e"
+        elif bet_type == "High Or Low":
+            if r.randint(1, 2) == 1:
+                bet_val == "h"
+            else:
+                bet_val == "l"
+        return gambit_m_base, bet_val
+        
+
 
 
 
@@ -233,9 +253,33 @@ def roulette_round(p_money):
         print(f"Gambit: Hundreds have lost fortunes playing me, what makes you think you're different Mr. {bet_ids[player_chosen_bet]}?")
     else:
         print(f"Gambit: {bet_ids[player_chosen_bet]}...Interesting choice, though no match for me.")
-    gambit_bet, gambit_b_type, gambit_bet_val = gambit_calc_bet(gambit_m_base, gambit_losses, rounds)
+    gambit_bet_amt, gambit_bet_val = gambit_calc_bet(rounds)
     input("Alright Gambit, got a bet in mind? (enter to continue)")
-    
+    if gambit_bet_val in ("r","b"):
+        print("Gambit: Let's go for Red or Black.")
+        if gambit_bet_val == "r":
+            print("Dealer: Red or Black, Gambit?")
+            print("Gambit: Let's go for Red, why not?")
+        else:
+            print("Dealer: Red or Black, Gambit?")
+            print("Gambit: Let's take the theme of Noir, Put me down for Black.")
+    elif gambit_bet_val in ("o", "e"):
+        pass
+    elif gambit_bet_val in ("h", "l"):
+        pass
+    input("Dealer: Time to roulette! Let's spin!!! (enter to continue)")
     
 
     
+
+
+
+
+
+
+
+
+
+
+
+
