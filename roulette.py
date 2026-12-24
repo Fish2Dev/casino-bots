@@ -275,6 +275,10 @@ def roulette_round(p_money):
             print("Dealer: High or Low, Gambit?")
             print("Gambit: Why not we switch it up this time...Let's go for Low.")
     input("Dealer: Time to roulette! Let's spin!!! (enter to continue)")
+    ball_number = r.randint(0, 36)
+    input("The ball spins round and round...round and round... (enter to continue)")
+    input("The ball slowly comes to a stop...and lands in a pocket. (enter to continue)")
+    input(f"Dealer: Looks like the lucky number is {ball_number}! (enter to continue)")
     
 
     
