@@ -1,9 +1,5 @@
 import random as r
-g_money = 1000
-m_base = 20
-m_loss = 0
-inital_rounds = 10
-
+gambit_money = 1000
 gambit_m_base = 20
 gambit_losses = 0
 
@@ -98,27 +94,27 @@ def gambit_calc_bet(rounds):
     if rounds <= 10:
         random_bet = r.randint(1, 3)
         if random_bet == 1:
-            bet_type == "Red or Black"
+            bet_type = "Red or Black"
         elif random_bet == 2:
-            bet_type == "Odd Or Even"
+            bet_type = "Odd or Even"
         else:
-            bet_type == "High Or Low"
-        if bet_type == "Red Or Black":
+            bet_type = "High or Low"
+        if bet_type == "Red or Black":
             if r.randint(1, 2) == 1:
-                bet_val == "r"
+                bet_val = "r"
             else:
-                bet_val == "b"
-        elif bet_type == "Odd Or Even":
+                bet_val = "b"
+        elif bet_type == "Odd or Even":
             if r.randint(1, 2) == 1:
-                bet_val == "o"
+                bet_val = "o"
             else:
-                bet_val == "e"
-        elif bet_type == "High Or Low":
+                bet_val = "e"
+        elif bet_type == "High or Low":
             if r.randint(1, 2) == 1:
-                bet_val == "h"
+                bet_val = "h"
             else:
-                bet_val == "l"
-        return gambit_m_base, bet_val
+                bet_val = "l"
+    return gambit_m_base, bet_val
         
 
 
@@ -235,7 +231,6 @@ def roulette_round(p_money):
         if chosen_bet_val <= p_money:
             break
         print("You don't got that much money amigo!")
-    print(player_bet_val)
 
     if r.randint(1,2) == 1:
         print(f"Gambit: {bet_ids[player_chosen_bet]}...You sure about that pal?")
