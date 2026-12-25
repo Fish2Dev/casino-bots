@@ -226,11 +226,14 @@ def roulette_round(p_money):
         try:
             chosen_bet_val = int(input("How much you wanna bet? "))
         except (ValueError, TypeError):
+            print("That ain't a number! Please type a valid number for your bet!")
             continue
-
-        if chosen_bet_val <= p_money:
+        if chosen_bet_val <= 0:
+            print("You have to bet at least a dollar!")
+        elif chosen_bet_val > p_money:
+            print("You don't got that much money amigo!")
+        else:
             break
-        print("You don't got that much money amigo!")
 
     if r.randint(1,2) == 1:
         print(f"Gambit: {bet_ids[player_chosen_bet]}...You sure about that pal?")
@@ -276,9 +279,42 @@ def roulette_round(p_money):
             print("Gambit: Why not we switch it up this time...Let's go for Low.")
     input("Dealer: Time to roulette! Let's spin!!! (enter to continue)")
     ball_number = r.randint(0, 36)
-    input("The ball spins round and round...round and round... (enter to continue)")
-    input("The ball slowly comes to a stop...and lands in a pocket. (enter to continue)")
-    input(f"Dealer: Looks like the lucky number is {ball_number}! (enter to continue)")
+    input("The ball spins round and round...round and round... (enter to continue) ")
+    input("The ball slowly comes to a stop...and lands in a pocket. (enter to continue) ")
+    input(f"Dealer: Looks like the lucky number is {ball_number}! (enter to continue) ")
+    player_won = None
+    gambit_won = None
+    if player_chosen_bet == 1:
+        if player_bet_val[0] == "r":
+            if ball_number in red_nums:
+                player_won = True
+            else:
+                player_won = False
+        else:
+            if (ball_number not in red_nums) and ball_number != 0:
+                player_won = True
+            else:
+                player_won = False
+    elif player_chosen_bet == 2:
+        pass
+    elif player_chosen_bet == 3:
+        pass
+    elif player_chosen_bet == 4:
+        pass
+    elif player_chosen_bet == 5:
+        pass
+    elif player_chosen_bet == 6:
+        pass
+    elif player_chosen_bet == 7:
+        pass
+    elif player_chosen_bet == 8:
+        pass
+    elif player_chosen_bet == 9:
+        pass
+    elif player_chosen_bet == 10:
+        pass
+    elif player_chosen_bet == 11:
+        pass
     
 
     
