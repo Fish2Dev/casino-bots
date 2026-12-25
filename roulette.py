@@ -296,7 +296,16 @@ def roulette_round(p_money):
             else:
                 player_won = False
     elif player_chosen_bet == 2:
-        pass
+        if player_bet_val[0] == "o":
+            if ball_number in odd_nums:
+                player_won = True
+            else:
+                player_won = False
+        else:
+            if ball_number not in odd_nums:
+                player_won = True
+            else:
+                player_won = False
     elif player_chosen_bet == 3:
         pass
     elif player_chosen_bet == 4:
