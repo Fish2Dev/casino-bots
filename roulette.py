@@ -143,9 +143,9 @@ def roulette_round(p_money):
     print("9 - Square")
     print("10 - Double Street")
     print()
-    player_chosen_bet = 12
+    player_chosen_bet = 11
     player_bet_val = []
-    while player_chosen_bet >= 12:
+    while player_chosen_bet >= 11:
         try:
             player_chosen_bet = int(input("Pick the number corresponding to the bet you wanna pick! "))
         except (ValueError, TypeError):
@@ -350,17 +350,30 @@ def roulette_round(p_money):
             else:
                 player_won = False
     elif player_chosen_bet == 6:
-        pass
+        if player_bet_val[0] == ball_number:
+            player_won = True
+        else:
+            player_won = False
     elif player_chosen_bet == 7:
-        pass
+        if ball_number in player_bet_val:
+            player_won = True
+        else:
+            player_won = False
     elif player_chosen_bet == 8:
-        pass
+        if ball_number in player_bet_val:
+            player_won = True
+        else:
+            player_won = False
     elif player_chosen_bet == 9:
-        pass
+        if ball_number in player_bet_val:
+            player_won = True
+        else:
+            player_won = False
     elif player_chosen_bet == 10:
-        pass
-    elif player_chosen_bet == 11:
-        pass
+        if ball_number in player_bet_val:
+            player_won = True
+        else:
+            player_won = False
     
 
     
