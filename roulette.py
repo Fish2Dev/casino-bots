@@ -307,9 +307,32 @@ def roulette_round(p_money):
             else:
                 player_won = False
     elif player_chosen_bet == 3:
-        pass
+        if player_bet_val[0] == "h":
+            if ball_number in high_nums:
+                player_won = True
+            else:
+                player_won = False
+        else:
+            if ball_number not in high_nums:
+                player_won = True
+            else:
+                player_won = False
     elif player_chosen_bet == 4:
-        pass
+        if player_bet_val[0] == "d1":
+            if ball_number in dozen_1:
+                player_won = True
+            else:
+                player_won = False
+        elif player_bet_val[0] == "d2":
+            if ball_number in dozen_2:
+                player_won = True
+            else:
+                player_won = False
+        else:
+            if ball_number in dozen_3:
+                player_won = True
+            else:
+                player_won = False
     elif player_chosen_bet == 5:
         pass
     elif player_chosen_bet == 6:
