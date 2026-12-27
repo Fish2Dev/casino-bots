@@ -114,7 +114,7 @@ def gambit_calc_bet(rounds):
                 bet_val = "h"
             else:
                 bet_val = "l"
-    return gambit_m_base, bet_val
+    return gambit_m_base, bet_type, bet_val
         
 
 
@@ -251,7 +251,7 @@ def roulette_round(p_money):
         print(f"Gambit: Hundreds have lost fortunes playing me, what makes you think you're different Mr. {bet_ids[player_chosen_bet]}?")
     else:
         print(f"Gambit: {bet_ids[player_chosen_bet]}...Interesting choice, though no match for me.")
-    gambit_bet_amt, gambit_bet_val = gambit_calc_bet(rounds)
+    gambit_bet_amt, gambit_bet_type, gambit_bet_val = gambit_calc_bet(rounds)
     input("Dealer: Alright Gambit, got a bet in mind? (enter to continue)")
     if gambit_bet_val in ("r","b"):
         print("Gambit: Let's go for Red or Black.")
@@ -374,6 +374,41 @@ def roulette_round(p_money):
             player_won = True
         else:
             player_won = False
+    if gambit_bet_type == "Red or Black":
+        if gambit_bet_val == "r":
+            if ball_number in red_nums:
+                gambit_won = True
+            else:
+                gambit_won = False
+        else:
+            if ball_number not in red_nums:
+                gambit_won = True
+            else:
+                gambit_won = False
+    elif gambit_bet_type == "Odd or Even":
+        if gambit_bet_type == "o":
+            if ball_number in odd_nums:
+                gambit_won = True
+            else:
+                gambit_won = False
+        else:
+            if ball_number not in odd_nums:
+                gambit_won = True
+            else:
+                gambit_won = False
+    elif gambit_bet_type == "High or Low":
+        if gambit_bet_type == "h":
+            if ball_number in high_nums:
+                gambit_won = True
+            else:
+                gambit_won = False
+        elif gambit_bet_type == "l":
+            if ball_number not in high_nums:
+                gambit_won = True
+            else:
+                gambit_won = False
+    print(player_won)
+    print(gambit_won)
     
 
     
