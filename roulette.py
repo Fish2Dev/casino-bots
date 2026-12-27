@@ -407,8 +407,33 @@ def roulette_round(p_money):
                 gambit_won = True
             else:
                 gambit_won = False
-    print(player_won)
-    print(gambit_won)
+
+    if player_won == True:
+        print("Dealer: Well, looks like you won good amigo!")
+        print("Gambit: Lucky aren't ya?")
+    elif player_won == False:
+        print("Dealer: Well, better luck next time amigo!")
+        print("Gambit: Welp, You'll get used to it.")
+    else:
+        pass
+
+    if gambit_won == True:
+        print("Dealer: Well Gambit, won as always?")
+        print("Gambit: Ah yes, as always.")
+    elif gambit_won == False:
+        print("Dealer: Well Gambit, this is surprising.")
+        print("Gambit: Don't worry, it always happens once in a while.")
+    else:
+        pass
+
+    input("Dealer: Alright, time to payout! (enter to continue)")
+    
+
+
+
+    # Equations for winning and losing with bet B and a payout ratio of k:1
+    # win = B(k+1)
+    # loss = -B
     
 
     
