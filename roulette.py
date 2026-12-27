@@ -5,6 +5,8 @@ gambit_losses = 0
 
 
 rounds = 0
+player_payout_ratio = 1
+gambit_payout_ratio = 1
 # Lists of numbers needed for bets
 red_nums = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]
 street_start_nums = [1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34]
@@ -123,6 +125,7 @@ def gambit_calc_bet(rounds):
 
 def roulette_round(p_money):
     global rounds
+    global player_payout_ratio
     input("Dealer: Let's get to betting!!! (enter to continue) ")
     print(f"Spin {rounds}")
     print()
@@ -285,6 +288,7 @@ def roulette_round(p_money):
     player_won = None
     gambit_won = None
     if player_chosen_bet == 1:
+        player_payout_ratio = 1
         if player_bet_val[0] == "r":
             if ball_number in red_nums:
                 player_won = True
@@ -296,6 +300,7 @@ def roulette_round(p_money):
             else:
                 player_won = False
     elif player_chosen_bet == 2:
+        player_payout_ratio = 1
         if player_bet_val[0] == "o":
             if ball_number in odd_nums:
                 player_won = True
@@ -307,6 +312,7 @@ def roulette_round(p_money):
             else:
                 player_won = False
     elif player_chosen_bet == 3:
+        player_payout_ratio = 1
         if player_bet_val[0] == "h":
             if ball_number in high_nums:
                 player_won = True
@@ -318,6 +324,7 @@ def roulette_round(p_money):
             else:
                 player_won = False
     elif player_chosen_bet == 4:
+        player_payout_ratio = 2
         if player_bet_val[0] == "d1":
             if ball_number in dozen_1:
                 player_won = True
@@ -334,6 +341,7 @@ def roulette_round(p_money):
             else:
                 player_won = False
     elif player_chosen_bet == 5:
+        player_payout_ratio = 2
         if player_bet_val[0] == "c1":
             if ball_number in column_1:
                 player_won = True
@@ -350,31 +358,37 @@ def roulette_round(p_money):
             else:
                 player_won = False
     elif player_chosen_bet == 6:
+        player_payout_ratio = 35
         if player_bet_val[0] == ball_number:
             player_won = True
         else:
             player_won = False
     elif player_chosen_bet == 7:
+        player_payout_ratio = 17
         if ball_number in player_bet_val:
             player_won = True
         else:
             player_won = False
     elif player_chosen_bet == 8:
+        player_payout_ratio = 11
         if ball_number in player_bet_val:
             player_won = True
         else:
             player_won = False
     elif player_chosen_bet == 9:
+        player_payout_ratio = 8
         if ball_number in player_bet_val:
             player_won = True
         else:
             player_won = False
     elif player_chosen_bet == 10:
+        player_payout_ratio = 5
         if ball_number in player_bet_val:
             player_won = True
         else:
             player_won = False
     if gambit_bet_type == "Red or Black":
+        gambit_payout_ratio = 1
         if gambit_bet_val == "r":
             if ball_number in red_nums:
                 gambit_won = True
@@ -386,6 +400,7 @@ def roulette_round(p_money):
             else:
                 gambit_won = False
     elif gambit_bet_type == "Odd or Even":
+        gambit_payout_ratio = 1
         if gambit_bet_type == "o":
             if ball_number in odd_nums:
                 gambit_won = True
@@ -397,6 +412,7 @@ def roulette_round(p_money):
             else:
                 gambit_won = False
     elif gambit_bet_type == "High or Low":
+        gambit_payout_ratio = 1
         if gambit_bet_type == "h":
             if ball_number in high_nums:
                 gambit_won = True
