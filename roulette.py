@@ -443,13 +443,28 @@ def roulette_round(p_money):
         pass
 
     input("Dealer: Alright, time to payout! (enter to continue)")
-    
 
+    if player_won == True:
+        p_money += (chosen_bet_val * player_payout_ratio)
+    else:
+        p_money += (chosen_bet_val * -1)
 
+    if gambit_won == True:
+        gambit_money += (gambit_bet_amt * gambit_payout_ratio)
+    else:
+        gambit_money += (gambit_bet_amt * -1)
 
-    # Equations for winning and losing with bet B and a payout ratio of k:1
-    # win = B(k+1)
-    # loss = -B
+    if player_won == True:
+        print(f"Dealer: Alright! You ended up winning about ${chosen_bet_val * player_payout_ratio}. That's a good payout!")
+    else:
+        print(f"Dealer: Alright! You ended up losing about ${chosen_bet_val * player_payout_ratio}. Better luck next time!")
+
+    if gambit_won == True:
+        print(f"Dealer: Gambit, you won about ${gambit_bet_amt * gambit_payout_ratio}.")
+        print("Gambit: Pretty standard I'd say.")
+    else:
+        print(f"Dealer: Gambit, you loss about ${gambit_bet_amt * -1}.")
+        print("Gambit: Not too bad, I can recover.")
     
 
     
