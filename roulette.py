@@ -3,6 +3,7 @@ gambit_money = 1000
 gambit_m_base = 20
 gambit_losses = 0
 
+import sys
 
 rounds = 0
 player_payout_ratio = 1
@@ -85,8 +86,13 @@ def roulette_main(p_money):
     print("Dealer: I'd reccomend pulling up a betting grid online to reference when making bets!")
     input("Dealer: Are you guys ready to roulette?! (enter to continue) ")
     for _ in range (1, 26):
-        roulette_round(p_money)
+        p_money = roulette_round(p_money)
         rounds += 1
+        if p_money <= 0:
+            print("Dealer: Sorry amigo, you got no money left to spare! Maybe you might have better luck next time!")
+            print("The guards grab you by the shoulders and throw you out.")
+            input("Maybe you will have better luck next time... (enter to continue)")
+            sys.exit()
 
 def gambit_calc_bet(rounds):
     global gambit_losses
@@ -472,13 +478,13 @@ def roulette_round(p_money):
     print(f"Dealer: Alright you have about ${p_money} left in your bankroll.")
     print(f"Dealer: Gambit you have about ${gambit_money} left for today's session.")
     input("Dealer: Alright everybody happy? Let's move onto the next round! (enter to continue)")
+
+
+
+    return p_money
     
 
-    # TO DO
-    # fix bug that doesn't allow player to bet over 1000
-    # fix payout logic bug, most likely because of player money bug
-    # problem: somehwere it resets money back to 1000
-    # to fix: return the money of gambit and player and do p_money = roulette round
+    
 
 
 
