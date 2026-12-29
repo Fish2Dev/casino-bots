@@ -1,6 +1,7 @@
 import random as r
+inital_m_base = 20
 gambit_money = 1000
-gambit_m_base = 20
+gambit_m_base = inital_m_base
 gambit_losses = 0
 
 import sys
@@ -135,6 +136,7 @@ def roulette_round(p_money):
     global gambit_money
     global rounds
     global player_payout_ratio
+    global inital_m_base
     input("Dealer: Let's get to betting!!! (enter to continue) ")
     print(f"Spin {rounds}")
     print()
@@ -439,8 +441,6 @@ def roulette_round(p_money):
     elif player_won == False:
         print("Dealer: Well, better luck next time amigo!")
         print("Gambit: Welp, You'll get used to it.")
-    else:
-        pass
 
     if gambit_won == True:
         print("Dealer: Well Gambit, won as always?")
@@ -448,8 +448,6 @@ def roulette_round(p_money):
     elif gambit_won == False:
         print("Dealer: Well Gambit, this is surprising.")
         print("Gambit: Don't worry, it always happens once in a while.")
-    else:
-        pass
 
     input("Dealer: Alright, time to payout! (enter to continue)")
 
@@ -466,18 +464,29 @@ def roulette_round(p_money):
     if player_won == True:
         print(f"Dealer: Alright! You ended up winning about ${chosen_bet_val * player_payout_ratio}. That's a good payout!")
     else:
-        print(f"Dealer: Alright! You ended up losing about ${chosen_bet_val * player_payout_ratio}. Better luck next time!")
+        print(f"Dealer: Alright! You ended up losing about ${(chosen_bet_val * player_payout_ratio) * -1}. Better luck next time!")
 
     if gambit_won == True:
         print(f"Dealer: Gambit, you won about ${gambit_bet_amt * gambit_payout_ratio}.")
         print("Gambit: Pretty standard I'd say.")
     else:
-        print(f"Dealer: Gambit, you loss about ${gambit_bet_amt * -1}.")
+        print(f"Dealer: Gambit, you loss about ${gambit_bet_amt}.")
         print("Gambit: Not too bad, I can recover.")
 
     print(f"Dealer: Alright you have about ${p_money} left in your bankroll.")
     print(f"Dealer: Gambit you have about ${gambit_money} left for today's session.")
     input("Dealer: Alright everybody happy? Let's move onto the next round! (enter to continue)")
+
+    if gambit_won == True:
+        gambit_m_base = inital_m_base
+        gambit_losses = 0
+    else:
+        gambit_losses += 1
+        if gambit_losses >= 4:
+            gambit_m_base = inital_m_base
+            gambit_losses = 0
+        else:
+            gambit_m_base *= 2
 
 
 
