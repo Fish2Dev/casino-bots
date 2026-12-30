@@ -255,7 +255,7 @@ def roulette_round(p_money):
     elif r.randint(1,3) == 1:
         print(f"Gambit: Well you're something new...Never seen a {bet_ids[player_chosen_bet]} guy dare to challenge me...This'll be fun :)")
     elif r.randint(1,4) == 1:
-        print(f"Gambit: Wow...Just wait until Ace & House see this...{bet_ids[player_chosen_bet]} huh?")
+        print(f"Gambit: Wow...Just wait until Apex & House see this...{bet_ids[player_chosen_bet]} huh?")
     elif r.randint(1,5) == 1:
         print(f"Gambit: In my 20 months of training...I have never seen a bet like this...You'll be fun Mr. {bet_ids[player_chosen_bet]} :)")
     elif r.randint(1,10) == 1:

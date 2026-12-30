@@ -12,7 +12,7 @@ print()
 
 print("Roulette - Go against Gambit and win the table!")
 print("Blackjack - Take on House and see if the \"house\" really always wins.")
-print("Poker - Go beat Ace in a high stakes game of Hold 'Em!")
+print("Crash - Go beat Apex in a ride the market game!")
 
 print()
 chosen_game = ""
