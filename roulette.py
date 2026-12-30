@@ -1,12 +1,10 @@
 import random as r
-inital_m_base = 20
 gambit_money = 1000
-gambit_m_base = inital_m_base
+gambit_m_base = int(gambit_money * 0.05)
 gambit_losses = 0
-
 import sys
 
-rounds = 0
+rounds = 1
 player_payout_ratio = 1
 gambit_payout_ratio = 1
 # Lists of numbers needed for bets
@@ -81,6 +79,7 @@ bet_ids = {
 
 def roulette_main(p_money):
     global rounds
+    global gambit_money
     print("Dealer: Welcome to Roulette! Unlike the classic, this is competitive roulette!")
     print("Dealer: You'll be going up against Gambit, a master bot at this game!")
     print("Dealer: Here's how it works...You and Gambit each get 25 spins! Whoever makes the most money after 25 spins wins a jackpot!")
@@ -94,6 +93,8 @@ def roulette_main(p_money):
             print("The guards grab you by the shoulders and throw you out.")
             input("Maybe you will have better luck next time... (enter to continue)")
             sys.exit()
+        elif gambit_money <= 0:
+            pass
 
 def gambit_calc_bet(rounds):
     global gambit_losses
@@ -136,8 +137,8 @@ def roulette_round(p_money):
     global gambit_money
     global rounds
     global player_payout_ratio
-    global inital_m_base
     input("Dealer: Let's get to betting!!! (enter to continue) ")
+    print()
     print(f"Spin {rounds}")
     print()
     print("Pick your bet:")
@@ -412,7 +413,7 @@ def roulette_round(p_money):
                 gambit_won = False
     elif gambit_bet_type == "Odd or Even":
         gambit_payout_ratio = 1
-        if gambit_bet_type == "o":
+        if gambit_bet_val == "o":
             if ball_number in odd_nums:
                 gambit_won = True
             else:
@@ -424,12 +425,12 @@ def roulette_round(p_money):
                 gambit_won = False
     elif gambit_bet_type == "High or Low":
         gambit_payout_ratio = 1
-        if gambit_bet_type == "h":
+        if gambit_bet_val == "h":
             if ball_number in high_nums:
                 gambit_won = True
             else:
                 gambit_won = False
-        elif gambit_bet_type == "l":
+        else:
             if ball_number not in high_nums:
                 gambit_won = True
             else:
@@ -478,12 +479,12 @@ def roulette_round(p_money):
     input("Dealer: Alright everybody happy? Let's move onto the next round! (enter to continue)")
 
     if gambit_won == True:
-        gambit_m_base = inital_m_base
+        gambit_m_base = int(gambit_money * 0.05)
         gambit_losses = 0
     else:
         gambit_losses += 1
         if gambit_losses >= 4:
-            gambit_m_base = inital_m_base
+            gambit_m_base = int(gambit_money * 0.05)
             gambit_losses = 0
         else:
             gambit_m_base *= 2
@@ -494,9 +495,6 @@ def roulette_round(p_money):
     
 
     
-
-
-
 
 
 
