@@ -38,5 +38,6 @@ if chosen_game == "roulette":
             print("You're not that rich! Pick an amount within your budget.")
         else:
             break
-    # subtract buy in from player money
+    player_money -= player_game_bet_amt
     roul.roulette_main(int(player_game_bet_amt))
+    player_money += player_game_bet_amt

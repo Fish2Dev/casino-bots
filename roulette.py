@@ -99,9 +99,10 @@ def roulette_main(p_money):
         elif gambit_money <= 0:
             pass
 
-def gambit_calc_bet(rounds):
+def gambit_calc_bet(rounds, player_money):
     global gambit_losses
     global gambit_m_base
+    global gambit_money
     bet_type = ""
     bet_val = ""
     if rounds <= 10:
@@ -127,6 +128,16 @@ def gambit_calc_bet(rounds):
                 bet_val = "h"
             else:
                 bet_val = "l"
+    else:
+        if player_money > gambit_money:
+            # gambit is ahead
+            pass
+        elif player_money == gambit_money:
+            # gambit is equal
+            pass
+        else:
+            # gambit is behind
+            pass
     return gambit_m_base, bet_type, bet_val
         
 
@@ -269,7 +280,8 @@ def roulette_round(p_money):
         print(f"Gambit: Hundreds have lost fortunes playing me, what makes you think you're different Mr. {bet_ids[player_chosen_bet]}?")
     else:
         print(f"Gambit: {bet_ids[player_chosen_bet]}...Interesting choice, though no match for me.")
-    gambit_bet_amt, gambit_bet_type, gambit_bet_val = gambit_calc_bet(rounds)
+        player_track_money = p_money
+    gambit_bet_amt, gambit_bet_type, gambit_bet_val = gambit_calc_bet(rounds, player_track_money)
     input("Dealer: Alright Gambit, got a bet in mind? (enter to continue)")
     if gambit_bet_val in ("r","b"):
         print("Gambit: Let's go for Red or Black.")
