@@ -1,6 +1,6 @@
 import random as r
-gambit_money = 1000
-gambit_m_base = int(gambit_money * 0.05)
+gambit_money = None
+gambit_m_base = None
 gambit_losses = 0
 import sys
 
@@ -80,11 +80,14 @@ bet_ids = {
 def roulette_main(p_money):
     global rounds
     global gambit_money
+    global gambit_m_base
     print("Dealer: Welcome to Roulette! Unlike the classic, this is competitive roulette!")
     print("Dealer: You'll be going up against Gambit, a master bot at this game!")
     print("Dealer: Here's how it works...You and Gambit each get 25 spins! Whoever makes the most money after 25 spins wins a jackpot!")
     print("Dealer: I'd reccomend pulling up a betting grid online to reference when making bets!")
     input("Dealer: Are you guys ready to roulette?! (enter to continue) ")
+    gambit_money = p_money
+    gambit_m_base = int(gambit_money * 0.05)
     for _ in range (1, 26):
         p_money = roulette_round(p_money)
         rounds += 1
